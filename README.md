@@ -10,7 +10,7 @@ Package for the analysis of occupation probability and inter-event times in stat
 
 This package accompanies the following manuscript:<br>
 Eric Beaucé, **Measuring and modeling the occupation probability to characterize the temporal statistics of seismic sequences**,<br>
-*Geophysical Journal International* (DOI coming soon)<br>
+*Geophysical Journal International* [https://doi.org/10.1093/gji/ggaf433](https://doi.org/10.1093/gji/ggaf433)<br>
 
 <p align="center">
 <img src="data/readme.png" width=400>
