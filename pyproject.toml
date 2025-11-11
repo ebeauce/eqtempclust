@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "eqtempclust"
-version = "1.0.1"
+version = "1.0.2"
 description = "Temporal clustering analysis via occupation probability"
 authors = [
     { name = "Eric Beauce" }
