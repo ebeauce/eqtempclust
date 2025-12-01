@@ -11,7 +11,6 @@ from scipy.special import gammainc, gammaincc
 from scipy.stats import linregress
 from functools import partial
 
-
 def build_time_intervals(time_range, tau_min, tau_max, base_log=2.0):
     """Build the vector of log-spaced time interval sizes.
 
@@ -1654,13 +1653,25 @@ def occupation_probability_gamma_model(tau, gamma, beta=None, lamb=None, log=Fal
         ) + scispec.gammainc(gamma + 1.0, lamb * gamma * tau)
     elif lamb is None or np.abs(lamb - 1.0) < 0.01:
         # lamb = 1
-        Phi_tau = tau / (beta * gamma) * scispec.gammaincc(
+        Phi_tau = tau * scispec.gammaincc(
             gamma, tau / beta
         ) + scispec.gammainc(gamma + 1.0, tau / beta)
+        ## if we truly relax beta = 1/gamma, we should have that:
+        #Phi_tau = tau * scispec.gammaincc(
+        #    gamma, tau / beta
+        #) + beta * gamma * scispec.gammainc(gamma + 1.0, tau / beta)
+        ## but then Phi(tau >> tau_c) is not ensured to be 1
+        ## what's the best to do? Suggestions are welcome!
     else:
-        Phi_tau = (lamb * tau) / (beta * gamma) * scispec.gammaincc(
+        Phi_tau = lamb * tau * scispec.gammaincc(
             gamma, lamb * tau / beta
         ) + scispec.gammainc(gamma + 1.0, lamb * tau / beta)
+        ## if we truly relax beta = 1/gamma, we should have that:
+        #Phi_tau = lamb * tau * scispec.gammaincc(
+        #    gamma, lamb * tau / beta
+        #) + beta * gamma * scispec.gammainc(gamma + 1.0, lamb * tau / beta)
+        ## but then Phi(tau >> tau_c) is not ensured to be 1
+        ## what's the best to do? Suggestions are welcome!
     if log:
         return np.log10(Phi_tau)
     else:
@@ -2171,6 +2182,7 @@ def run_occupation_analysis2(
     if "beta" in gamma_model_parameters:
         output["beta"] = gamma_model_parameters["beta"]
         output["beta_err"] = gamma_model_parameters["beta_err"]
+        print(gamma_model_parameters["beta_err"])
     else:
         output["beta"] = 1.0 / gamma_model_parameters["gamma"]
         output["beta_err"] = abs(1.0 / output["gamma"] ** 2) * output["gamma_err"]
